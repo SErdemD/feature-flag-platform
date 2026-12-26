@@ -66,6 +66,7 @@ main.wrap { padding-top: 40px; padding-bottom: 64px; }
 }
 .field .input-validation-error { border-color: var(--danger) !important; }
 .field-validation-error { color: var(--danger); font-size: 14px; line-height: 20px; }
+.hint:has(+ .field-validation-error) { display: none; }
 .hint { color: var(--ink-3); font-size: 14px; line-height: 20px; }
 .pair { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
 .switch-row { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
@@ -82,6 +83,7 @@ input[type=range]::-moz-range-thumb { width: 20px; height: 20px; border: 4px sol
 .sheet .cell { width: 20px; height: 20px; border: 1.5px solid var(--mark); border-radius: 50%; }
 .sheet .row { color: var(--ink-3); font-size: 13px; line-height: 20px; }
 .sheet .in { background: var(--on); border-color: var(--on); }
+.editor:has(.switch:not(:checked)) input[type=range] { --on: var(--ink-3); }
 .editor:has(.switch:not(:checked)) .sheet .in { background: var(--mark); border-color: var(--mark); }
 
 /* Audit log zaman çizelgesi */
