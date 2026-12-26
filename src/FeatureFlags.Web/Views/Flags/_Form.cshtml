@@ -1,0 +1,29 @@
+@model Flag
+
+<input type="hidden" asp-for="Id" />
+
+<label asp-for="Key">Anahtar</label>
+<input asp-for="Key" />
+<span class="error" asp-validation-for="Key"></span>
+
+<label asp-for="Description">Açıklama</label>
+<input asp-for="Description" />
+
+<label><input asp-for="Enabled" style="width:auto" /> Açık</label>
+
+<label asp-for="RolloutPercent">Yüzde dağıtımı (0-100)</label>
+<input asp-for="RolloutPercent" type="number" min="0" max="100" />
+<span class="error" asp-validation-for="RolloutPercent"></span>
+
+<label asp-for="SegmentAttribute">Segment alanı (opsiyonel)</label>
+<select asp-for="SegmentAttribute">
+    <option value="">(yok)</option>
+    <option value="country">country</option>
+    <option value="plan">plan</option>
+</select>
+
+<label asp-for="SegmentValue">Segment değeri (örn. TR, premium)</label>
+<input asp-for="SegmentValue" />
+<span class="error" asp-validation-for="SegmentValue"></span>
+
+<p><button type="submit">Kaydet</button> <a asp-action="Index">İptal</a></p>

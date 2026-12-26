@@ -1,0 +1,58 @@
+@model Dictionary<string, EvaluationResult>
+@{
+    ViewData["Title"] = "Demo Mağaza";
+    var user = (UserContext)ViewBag.User;
+    bool On(string key) => Model[key].Enabled;
+    if (On("dark_mode")) { ViewData["BodyClass"] = "dark"; }
+}
+
+<form method="get" asp-action="Index">
+    Kullanıcı:
+    <select name="userId" onchange="this.form.submit()" style="width:auto">
+        @foreach (var u in FeatureFlags.Web.Controllers.StoreController.Users)
+        {
+            <option value="@u.Id" selected="@(u.Id == user.Id)">@u.Name (@u.Country, @u.Plan)</option>
+        }
+    </select>
+</form>
+
+@if (On("kampanya_banner"))
+{
+    <div style="background:#ff9800;color:#fff;padding:12px;margin:16px 0;font-weight:bold">
+        🎉 Yılbaşı kampanyası: tüm ürünlerde %20 indirim!
+    </div>
+}
+
+<h2>Ürünler</h2>
+<div style="display:flex;gap:16px">
+    @foreach (var (name, price) in new[] { ("Kulaklık", 1499), ("Klavye", 899), ("Mouse", 499) })
+    {
+        <div style="border:1px solid #888;padding:16px;flex:1">
+            <h3>@name</h3>
+            <p>@price ₺</p>
+            @if (On("yeni_odeme_butonu"))
+            {
+                <button style="background:#6a1b9a;font-size:1.1em;width:100%">⚡ Hemen Al</button>
+            }
+            else
+            {
+                <button>Sepete Ekle</button>
+            }
+        </div>
+    }
+</div>
+
+@if (On("oneri_bolumu"))
+{
+    <h2>⭐ Size Özel Ürünler</h2>
+    <p>Premium üyelere özel: Oyuncu Koltuğu, 4K Monitör</p>
+}
+
+<h3 style="margin-top:32px">Flag değerlendirme sonuçları (@user.Name)</h3>
+<table>
+    <tr><th>Flag</th><th>Sonuç</th><th>Neden</th></tr>
+    @foreach (var r in Model.Values)
+    {
+        <tr><td><code>@r.FlagKey</code></td><td>@(r.Enabled ? "✅" : "❌")</td><td>@r.Reason</td></tr>
+    }
+</table>

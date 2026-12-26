@@ -1,0 +1,29 @@
+@model List<Flag>
+@{ ViewData["Title"] = "Flag'ler"; }
+
+<h2>Flag'ler</h2>
+<p><a class="btn" asp-action="Create">+ Yeni Flag</a></p>
+
+<table>
+    <tr><th>Anahtar</th><th>Açıklama</th><th>Durum</th><th>Yüzde</th><th>Segment</th><th></th></tr>
+    @foreach (var f in Model)
+    {
+        <tr>
+            <td><code>@f.Key</code></td>
+            <td>@f.Description</td>
+            <td>
+                <form class="inline" asp-action="Toggle" asp-route-id="@f.Id" method="post">
+                    <button class="@(f.Enabled ? "on" : "off")">@(f.Enabled ? "AÇIK" : "KAPALI")</button>
+                </form>
+            </td>
+            <td>%@f.RolloutPercent</td>
+            <td>@(string.IsNullOrEmpty(f.SegmentAttribute) ? "-" : $"{f.SegmentAttribute} = {f.SegmentValue}")</td>
+            <td>
+                <a asp-action="Edit" asp-route-id="@f.Id">Düzenle</a>
+                <form class="inline" asp-action="Delete" asp-route-id="@f.Id" method="post">
+                    <button class="danger">Sil</button>
+                </form>
+            </td>
+        </tr>
+    }
+</table>
