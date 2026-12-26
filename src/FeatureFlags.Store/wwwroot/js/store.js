@@ -6,6 +6,11 @@ const motion = matchMedia("(prefers-reduced-motion: no-preference)").matches;
 gsap.defaults({ duration: .45, ease: "power3.out" });
 if (motion) gsap.from(".product", { autoAlpha: 0, y: 12, stagger: .06, clearProps: "all" });
 
+document.querySelector(".theme").addEventListener("click", () => {
+    localStorage.theme = document.documentElement.classList.contains("dark") ? "light" : "dark";
+    applyTheme();
+});
+
 const states = () => [...live.querySelectorAll("[data-live]")].map(el => el.dataset.live);
 
 async function refresh() {
@@ -17,6 +22,7 @@ async function refresh() {
             const before = states();
             live.innerHTML = last = next;
             document.documentElement.className = page.documentElement.className;
+            applyTheme();
             // Yalnızca yeni beliren ya da durumu değişen parçalar canlandırılır
             const changed = [...live.querySelectorAll("[data-live]")].filter(el => !before.includes(el.dataset.live));
             if (motion && changed.length) gsap.from(changed, { autoAlpha: 0, y: -8, stagger: .04, clearProps: "all" });

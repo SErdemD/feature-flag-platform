@@ -4,6 +4,10 @@ body, .card, .store-top { transition: background-color .3s var(--ease), border-c
 .store-top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 88px; }
 .brand { font-size: 22px; font-weight: 600; letter-spacing: -.01em; text-decoration: none; }
 
+/* Tema tuşu yalnızca dark_mode flag'i açıkken görünür */
+.theme { margin-left: auto; }
+html:not(.can-dark) .theme, html:not(.dark) .to-light, .dark .to-dark { display: none; }
+
 /* Kullanıcı seçici */
 .users { display: flex; gap: 8px; }
 .users a { display: flex; align-items: center; gap: 12px; min-width: 152px; padding: 8px 12px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; transition: background-color .15s var(--ease); }
@@ -20,10 +24,24 @@ main h1, main h2 { margin-bottom: 16px; }
 
 .alert { display: flex; align-items: center; gap: 12px; margin-bottom: 24px; padding: 16px 20px; border: 1px solid var(--warn-line); border-radius: 12px; background: var(--warn); color: var(--warn-ink); font-size: 18px; font-weight: 500; }
 
-.campaign { display: flex; align-items: center; justify-content: space-between; gap: 24px; margin-bottom: 24px; padding: 20px 32px; border-radius: 12px; background: #b92b1b; color: #fff; }
+/* Kampanya: ortasından yırtılan kupon. Çentikler maskeyle açılır, arkası sayfanın rengi olur */
+.campaign {
+    --stub: 440px;
+    display: grid; grid-template-columns: 1fr var(--stub); margin-bottom: 24px; border-radius: 12px; background: #b92b1b; color: #fff;
+    mask: radial-gradient(circle 12px at calc(100% - var(--stub)) 0, transparent 98%, #000) 0 0 / 100% 51% no-repeat,
+          radial-gradient(circle 12px at calc(100% - var(--stub)) 100%, transparent 98%, #000) 0 100% / 100% 51% no-repeat;
+}
+.campaign > * { align-self: center; padding: 24px 32px; }
 .campaign p { font-size: 18px; line-height: 28px; }
 .campaign p b { display: block; font-size: 28px; line-height: 36px; font-weight: 600; }
-.campaign strong { font-size: 72px; line-height: 72px; font-weight: 600; letter-spacing: -.03em; }
+.campaign code { font-size: 17px; font-weight: 700; }
+.campaign .coupon { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 8px; align-self: stretch; align-content: center; border-left: 2px dashed rgb(255 255 255 / .55); }
+.campaign .coupon p b { font-size: 20px; line-height: 28px; }
+.coupon label, .coupon [role=alert] { grid-column: 1 / -1; font-weight: 500; }
+.coupon input { min-width: 0; height: 44px; padding: 0 12px; border: 0; border-radius: 8px; background: #fff; color: #161d1a; font: 500 16px "JetBrains Mono", monospace; }
+.coupon .btn { min-height: 44px; border-color: #161d1a; background: #161d1a; color: #fff; }
+.coupon .btn:hover { background: #36403b; }
+.coupon :focus-visible { outline-color: #fff; }
 
 main h1 { font-size: 20px; line-height: 28px; letter-spacing: 0; }
 .products { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
@@ -32,6 +50,7 @@ main h1 { font-size: 20px; line-height: 28px; letter-spacing: 0; }
 .product div { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 16px 8px; padding: 16px 20px 20px; }
 .product h3 { font-size: 18px; font-weight: 600; }
 .product .price { font-size: 18px; font-weight: 500; }
+.product .price s { margin-right: 8px; color: var(--ink-3); font-size: 16px; font-weight: 400; }
 .product .btn { grid-column: 1 / -1; justify-self: start; min-height: 44px; }
 .product .btn-buy { justify-self: stretch; border-color: var(--on); background: var(--on); color: var(--card); font-size: 18px; font-weight: 600; }
 .product .btn-buy:hover { background: color-mix(in srgb, var(--on) 88%, var(--ink)); }
@@ -54,12 +73,14 @@ main h1 { font-size: 20px; line-height: 28px; letter-spacing: 0; }
 .results .why { color: var(--ink-2); }
 
 @media (max-width: 860px) {
-    .store-top .wrap { flex-direction: column; align-items: stretch; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+    .store-top .wrap { flex-wrap: wrap; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
     .users a { flex: 1; min-width: 0; }
     .products { grid-template-columns: 1fr; }
     .picks { grid-template-columns: 1fr; }
-    .campaign { padding: 20px 24px; }
-    .campaign strong { font-size: 48px; line-height: 48px; }
+    .users { order: 1; flex-basis: 100%; }
+    .campaign { grid-template-columns: 1fr; mask: none; }
+    .campaign > * { padding: 20px 24px; }
+    .campaign .coupon { border-left: 0; border-top: 2px dashed rgb(255 255 255 / .55); }
 }
 @media (max-width: 560px) {
     .wrap { padding: 0 16px; }

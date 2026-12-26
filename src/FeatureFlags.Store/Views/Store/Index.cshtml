@@ -24,8 +24,26 @@
 @if (On("kampanya_banner"))
 {
     <div class="campaign" data-live="campaign">
-        <p><b>Yılbaşı kampanyası</b>Tüm ürünlerde %20 indirim</p>
-        <strong aria-hidden="true">%20</strong>
+        <p><b>Yılbaşı kampanyası</b><code>@StorePage.CampaignCode</code> koduyla tüm ürünlerde %20 indirim</p>
+        @if (Model.Discount)
+        {
+            <div class="coupon">
+                <p><b>Kod uygulandı</b>Fiyatlar %20 düştü</p>
+                <a class="btn" href="/?userId=@Model.User.Id">Kodu kaldır</a>
+            </div>
+        }
+        else
+        {
+            var wrong = !string.IsNullOrWhiteSpace(Model.Code);
+            <form class="coupon" method="get" action="/">
+                <input type="hidden" name="userId" value="@Model.User.Id" />
+                <label for="kod">İndirim kodu</label>
+                <input id="kod" name="kod" value="@Model.Code" autocomplete="off" spellcheck="false" required
+                       aria-invalid="@(wrong ? "true" : null)" aria-describedby="@(wrong ? "kod-hata" : null)" />
+                <button class="btn">Uygula</button>
+                @if (wrong) { <span id="kod-hata" role="alert">Bu kod geçerli değil</span> }
+            </form>
+        }
     </div>
 }
 
@@ -42,7 +60,17 @@
             <img src="/img/@(image).svg" alt="" style="--tile:@tile" />
             <div>
                 <h3>@name</h3>
-                <span class="price">@price.ToString("N0", tr) ₺</span>
+                <span class="price" data-live="price @Model.Discount">
+                    @if (Model.Discount)
+                    {
+                        <s>@price.ToString("N0", tr) ₺</s>
+                        @:@((price * 0.8m).ToString("N2", tr)) ₺
+                    }
+                    else
+                    {
+                        @:@price.ToString("N0", tr) ₺
+                    }
+                </span>
                 @if (On("yeni_odeme_butonu"))
                 {
                     <button class="btn btn-buy" data-live="buy">Hemen al</button>

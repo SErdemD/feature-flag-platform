@@ -85,9 +85,10 @@ Platforma ulaşılamazsa mağaza bu kurallara hiç bakmadan `false` kabul eder (
 
 Paneli ve mağazayı yan yana iki pencerede aç.
 
-1. **Canlı değişim:** Panelde `dark_mode` anahtarını aç. Mağaza birkaç saniye içinde, yenilenmeden koyu temaya geçer.
-2. **Segment:** Mağazada Ali'den Ayşe'ye geç. `oneri_bolumu` yalnızca premium kullanıcıya açık olduğu için "Size özel ürünler" belirir.
-3. **Yüzde dağıtımı:** Ali "Hemen al", Ayşe ve John "Sepete ekle" görür. Panelde `yeni_odeme_butonu` yüzdesini 90'a çıkar: Ayşe'nin kovası (86) içeri girer, John'unki (93) dışarıda kalır.
-4. **Neden:** Mağazanın altındaki tabloda her flag'in sonucu ve nedeni yazar.
-5. **Audit log:** Yapılan her değişiklik zaman çizelgesinde görünür.
-6. **İstisna yönetimi:** `docker compose stop platform` çalıştır. Mağaza ayakta kalır, uyarı çıkar, tüm flag'ler kapanır. `docker compose start platform` ile birkaç saniyede normale döner.
+1. **Canlı değişim:** Panelde `dark_mode` anahtarını aç. Mağazada birkaç saniye içinde, yenilenmeden "Koyu tema" tuşu belirir; tema tuşa basınca değişir. Flag kapanınca tuş da kalkar.
+2. **Kampanya:** Mağazada `KAMPANYA20` kodunu uygula, fiyatlar %20 düşer. Panelde `kampanya_banner` flag'ini kapat: bant kalkar, fiyatlar eski haline döner.
+3. **Segment:** Mağazada Ali'den Ayşe'ye geç. `oneri_bolumu` yalnızca premium kullanıcıya açık olduğu için "Size özel ürünler" belirir.
+4. **Yüzde dağıtımı:** Ali "Hemen al", Ayşe ve John "Sepete ekle" görür. Panelde `yeni_odeme_butonu` yüzdesini 90'a çıkar: Ayşe'nin kovası (86) içeri girer, John'unki (93) dışarıda kalır.
+5. **Neden:** Mağazanın altındaki tabloda her flag'in sonucu ve nedeni yazar.
+6. **Audit log:** Yapılan her değişiklik zaman çizelgesinde görünür.
+7. **İstisna yönetimi:** `docker compose stop platform` çalıştır. Mağaza ayakta kalır, uyarı çıkar, tüm flag'ler kapanır. `docker compose start platform` ile birkaç saniyede normale döner.
