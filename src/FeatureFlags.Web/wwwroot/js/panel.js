@@ -1,3 +1,8 @@
+// Animasyonlar yalnızca kullanıcı hareketi azaltmayı seçmediyse çalışır
+const motion = matchMedia("(prefers-reduced-motion: no-preference)").matches;
+gsap.defaults({ duration: .4, ease: "power3.out" });
+if (motion) gsap.from(".flag", { autoAlpha: 0, y: 8, stagger: .05, clearProps: "all" });
+
 // Anahtar: sayfayı yenilemeden gönderilir, yeni durum sunucunun döndürdüğü sayfadan okunur
 document.querySelectorAll(".flag .state").forEach(form => form.addEventListener("submit", async e => {
     e.preventDefault();
@@ -11,10 +16,17 @@ document.querySelectorAll(".flag .state").forEach(form => form.addEventListener(
     if (!fresh) return location.reload();   // flag silinmiş, oturum eskimiş ya da sunucu kapalı
 
     row.className = fresh.className;
-    button.setAttribute("aria-checked", fresh.querySelector(".switch").getAttribute("aria-checked"));
+    const on = fresh.querySelector(".switch").getAttribute("aria-checked");
+    button.setAttribute("aria-checked", on);
     form.querySelector("span").textContent = fresh.querySelector(".state span").textContent;
     document.getElementById("summary").textContent = page.getElementById("summary").textContent;
     button.removeAttribute("aria-busy");
+
+    if (!motion) return;
+    const isOn = on === "true", x = isOn ? ["0px", "20px"] : ["20px", "0px"];
+    gsap.fromTo(button, { "--x": x[0] }, { "--x": x[1], duration: .25, clearProps: "--x" });
+    // Açılınca kovalar soldan dolar
+    if (isOn) gsap.from(row.querySelector(".buckets"), { "--p": 0, duration: .6 });
 }));
 
 document.querySelectorAll("form[data-confirm]").forEach(form => form.addEventListener("submit", e => {

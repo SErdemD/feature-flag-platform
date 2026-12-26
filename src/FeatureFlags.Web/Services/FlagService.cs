@@ -9,7 +9,7 @@ public class FlagService(AppDbContext db)
     public Task<List<Flag>> GetAllAsync() => db.Flags.OrderBy(f => f.Key).ToListAsync();
     public Task<Flag?> GetAsync(int id) => db.Flags.AsNoTracking().FirstOrDefaultAsync(f => f.Id == id);
     public Task<bool> ExistsAsync(int id) => db.Flags.AnyAsync(f => f.Id == id);
-    public Task<bool> KeyExistsAsync(string key, int exceptId = 0) =>
+    public Task<bool> KeyExistsAsync(string key, int exceptId) =>
         db.Flags.AnyAsync(f => f.Key == key && f.Id != exceptId);
 
     public async Task CreateAsync(Flag flag)

@@ -13,10 +13,7 @@ public class FlagsController(FlagService flags) : Controller
     [HttpPost, ValidateAntiForgeryToken]
     public async Task<IActionResult> Create(Flag flag)
     {
-        if (await flags.KeyExistsAsync(flag.Key))
-            ModelState.AddModelError(nameof(Flag.Key), "Bu anahtar zaten var");
-        ValidateSegment(flag);
-        if (!ModelState.IsValid) return View(flag);
+        if (!await IsValidAsync(flag)) return View(flag);
 
         await flags.CreateAsync(flag);
         return RedirectToAction(nameof(Index));
@@ -33,10 +30,7 @@ public class FlagsController(FlagService flags) : Controller
     {
         if (id != flag.Id) return BadRequest();
         if (!await flags.ExistsAsync(id)) return NotFound();
-        if (await flags.KeyExistsAsync(flag.Key, id))
-            ModelState.AddModelError(nameof(Flag.Key), "Bu anahtar zaten var");
-        ValidateSegment(flag);
-        if (!ModelState.IsValid) return View(flag);
+        if (!await IsValidAsync(flag)) return View(flag);
 
         await flags.UpdateAsync(flag);
         return RedirectToAction(nameof(Index));
@@ -61,9 +55,12 @@ public class FlagsController(FlagService flags) : Controller
     [Route("/Error")]
     public IActionResult Error() => View();
 
-    private void ValidateSegment(Flag f)
+    private async Task<bool> IsValidAsync(Flag f)
     {
+        if (await flags.KeyExistsAsync(f.Key, f.Id))
+            ModelState.AddModelError(nameof(Flag.Key), "Bu anahtar zaten var");
         if (string.IsNullOrEmpty(f.SegmentAttribute) != string.IsNullOrEmpty(f.SegmentValue))
             ModelState.AddModelError(nameof(Flag.SegmentValue), "Segment alanı ve değeri birlikte girilmeli");
+        return ModelState.IsValid;
     }
 }
