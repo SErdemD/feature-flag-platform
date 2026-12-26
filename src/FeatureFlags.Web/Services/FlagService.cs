@@ -52,6 +52,6 @@ public class FlagService(AppDbContext db)
         db.AuditLogs.Add(new AuditLog { FlagKey = key, Action = action, Detail = detail });
 
     private static string Describe(Flag f) =>
-        $"enabled={f.Enabled}, rollout=%{f.RolloutPercent}, segment=" +
-        (string.IsNullOrEmpty(f.SegmentAttribute) ? "-" : $"{f.SegmentAttribute}={f.SegmentValue}");
+        $"{(f.Enabled ? "Açık" : "Kapalı")}, %{f.RolloutPercent}, " +
+        (string.IsNullOrEmpty(f.SegmentAttribute) ? "herkes" : $"{f.SegmentAttribute} = {f.SegmentValue}");
 }

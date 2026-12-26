@@ -1,0 +1,29 @@
+@model StorePage
+<!DOCTYPE html>
+<html lang="tr" class="@(Model.Results["dark_mode"].Enabled ? "dark" : "")">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Demo Mağaza</title>
+    <link rel="stylesheet" href="~/css/base.css" asp-append-version="true" />
+    <link rel="stylesheet" href="~/css/store.css" asp-append-version="true" />
+</head>
+<body>
+    <header class="store-top">
+        <div class="wrap">
+            <a class="brand" href="/">Demo Mağaza</a>
+            <nav class="users" aria-label="Kullanıcı seç">
+                @foreach (var u in StoreController.Users)
+                {
+                    <a href="/?userId=@u.Id" aria-current="@(u == Model.User ? "true" : null)">
+                        <span class="avatar">@u.Id</span>
+                        <span><b>@u.Name</b><small>@u.Country, @u.Plan</small></span>
+                    </a>
+                }
+            </nav>
+        </div>
+    </header>
+    <main class="wrap" id="live">@RenderBody()</main>
+    <script src="~/js/store.js" asp-append-version="true"></script>
+</body>
+</html>

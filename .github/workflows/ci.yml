@@ -3,7 +3,7 @@ name: CI
 on: [push, pull_request]
 
 jobs:
-  build-test:
+  test:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -11,3 +11,11 @@ jobs:
         with:
           dotnet-version: '8.0.x'
       - run: dotnet test tests/FeatureFlags.Tests --configuration Release
+
+  docker:
+    needs: test
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: docker build -f src/FeatureFlags.Web/Dockerfile -t featureflags-platform .
+      - run: docker build -f src/FeatureFlags.Store/Dockerfile -t featureflags-store .

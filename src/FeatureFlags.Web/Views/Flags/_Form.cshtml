@@ -1,29 +1,60 @@
 @model Flag
 
-<input type="hidden" asp-for="Id" />
+<div class="card fields">
+    <input type="hidden" asp-for="Id" />
 
-<label asp-for="Key">Anahtar</label>
-<input asp-for="Key" />
-<span class="error" asp-validation-for="Key"></span>
+    <div class="field">
+        <label asp-for="Key">Anahtar</label>
+        <input asp-for="Key" autocomplete="off" spellcheck="false" />
+        <span class="hint">Küçük harf, rakam ve _ kullanılabilir</span>
+        <span asp-validation-for="Key"></span>
+    </div>
 
-<label asp-for="Description">Açıklama</label>
-<input asp-for="Description" />
+    <div class="field">
+        <label asp-for="Description">Açıklama</label>
+        <input asp-for="Description" />
+        <span asp-validation-for="Description"></span>
+    </div>
 
-<label><input asp-for="Enabled" style="width:auto" /> Açık</label>
+    <div class="field switch-row">
+        <label asp-for="Enabled">Durum</label>
+        <input asp-for="Enabled" class="switch" role="switch" />
+    </div>
 
-<label asp-for="RolloutPercent">Yüzde dağıtımı (0-100)</label>
-<input asp-for="RolloutPercent" type="number" min="0" max="100" />
-<span class="error" asp-validation-for="RolloutPercent"></span>
+    <div class="field">
+        <label asp-for="RolloutPercent">Yüzde dağıtımı</label>
+        <input asp-for="RolloutPercent" type="range" min="0" max="100" style="--p:@Model.RolloutPercent" />
+        <span asp-validation-for="RolloutPercent"></span>
+    </div>
 
-<label asp-for="SegmentAttribute">Segment alanı (opsiyonel)</label>
-<select asp-for="SegmentAttribute">
-    <option value="">(yok)</option>
-    <option value="country">country</option>
-    <option value="plan">plan</option>
-</select>
+    <div class="field">
+        <span class="label">Segment (isteğe bağlı)</span>
+        <div class="pair">
+            <select asp-for="SegmentAttribute" aria-label="Segment alanı">
+                <option value="">Herkes</option>
+                <option value="country">country</option>
+                <option value="plan">plan</option>
+            </select>
+            <input asp-for="SegmentValue" aria-label="Segment değeri" placeholder="Örnek: TR, premium" />
+        </div>
+        <span asp-validation-for="SegmentValue"></span>
+    </div>
 
-<label asp-for="SegmentValue">Segment değeri (örn. TR, premium)</label>
-<input asp-for="SegmentValue" />
-<span class="error" asp-validation-for="SegmentValue"></span>
+    <div class="form-actions">
+        <button class="btn btn-primary">Kaydet</button>
+        <a class="btn" asp-action="Index">Vazgeç</a>
+    </div>
+</div>
 
-<p><button type="submit">Kaydet</button> <a asp-action="Index">İptal</a></p>
+<aside class="card sheet">
+    <h2>Açık kovalar</h2>
+    <p class="big" id="percent">%@Model.RolloutPercent</p>
+    <ol aria-hidden="true">
+        @for (var i = 0; i < 100; i++)
+        {
+            if (i % 10 == 0) { <li class="row">@i</li> }
+            <li class="cell @(i < Model.RolloutPercent ? "in" : "")"></li>
+        }
+    </ol>
+    <p class="muted">Her kullanıcı 0-99 arası sabit bir kovaya düşer. Kovası doluysa özelliği görür.</p>
+</aside>

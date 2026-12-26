@@ -1,7 +1,7 @@
 @model Flag
-@{ ViewData["Title"] = "Flag Düzenle"; }
+@{ ViewData["Title"] = "Flag düzenle"; }
 
-<h2>Flag Düzenle: @Model.Key</h2>
-<form asp-action="Edit" asp-route-id="@Model.Id" method="post">
+<div class="page-head"><h1>Flag düzenle</h1></div>
+<form class="editor" asp-action="Edit" asp-route-id="@Model.Id" method="post">
     <partial name="_Form" model="Model" />
 </form>

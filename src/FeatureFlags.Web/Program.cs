@@ -5,20 +5,34 @@ using Microsoft.EntityFrameworkCore;
 var builder = WebApplication.CreateBuilder(args);
 
 builder.Services.AddControllersWithViews();
-// Bağlantı dizesi çözümlenirken okunur (testlerde geçersiz kılınabilsin diye)
-builder.Services.AddDbContext<AppDbContext>((sp, o) =>
-    o.UseSqlite(sp.GetRequiredService<IConfiguration>().GetConnectionString("Default")));
+builder.Services.AddDbContext<AppDbContext>(o =>
+    o.UseNpgsql(builder.Configuration.GetConnectionString("Default")));
 builder.Services.AddScoped<FlagService>();
 
 var app = builder.Build();
 
-using (var scope = app.Services.CreateScope())
-    SeedData.Initialize(scope.ServiceProvider.GetRequiredService<AppDbContext>());
+// Veritabanı henüz hazır değilse 2 saniye arayla en fazla 10 kez dene
+for (var attempt = 1; ; attempt++)
+{
+    try
+    {
+        using var scope = app.Services.CreateScope();
+        SeedData.Initialize(scope.ServiceProvider.GetRequiredService<AppDbContext>());
+        break;
+    }
+    catch (Exception ex) when (attempt < 10)
+    {
+        app.Logger.LogWarning("Veritabanı hazır değil ({Attempt}/10): {Message}", attempt, ex.Message);
+        Thread.Sleep(2000);
+    }
+}
 
 if (!app.Environment.IsDevelopment())
     app.UseExceptionHandler("/Error");
 
+app.UseStaticFiles();
 app.UseRouting();
+app.MapGet("/health", () => "ok");
 app.MapControllerRoute("default", "{controller=Flags}/{action=Index}/{id?}");
 
 app.Run();

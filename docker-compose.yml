@@ -1,0 +1,50 @@
+# store (8081) --HTTP--> platform (8080) --> db (5432)
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: flags
+      POSTGRES_USER: flags
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env dosyası yok, .env.example dosyasını .env olarak kopyala}
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    ports:
+      - "127.0.0.1:5432:5432"   # VS 2022'den F5 için, yalnızca bu bilgisayara açık
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U flags -d flags"]
+      interval: 3s
+      timeout: 3s
+      retries: 10
+
+  platform:
+    build:
+      context: .
+      dockerfile: src/FeatureFlags.Web/Dockerfile
+    environment:
+      ConnectionStrings__Default: Host=db;Database=flags;Username=flags;Password=${POSTGRES_PASSWORD}
+      TZ: Europe/Istanbul
+    ports:
+      - "8080:8080"
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8080/health"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+    depends_on:
+      db:
+        condition: service_healthy
+
+  store:
+    build:
+      context: .
+      dockerfile: src/FeatureFlags.Store/Dockerfile
+    environment:
+      Platform__BaseUrl: http://platform:8080
+    ports:
+      - "8081:8081"
+    depends_on:
+      platform:
+        condition: service_healthy
+
+volumes:
+  db-data:

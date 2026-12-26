@@ -1,0 +1,87 @@
+@model StorePage
+@{
+    var tr = CultureInfo.GetCultureInfo("tr-TR");
+    bool On(string key) => Model.Results[key].Enabled;
+    var reasons = new Dictionary<string, string>
+    {
+        ["MATCH"] = "Kurallara uydu",
+        ["DISABLED"] = "Flag kapalı",
+        ["SEGMENT_MISMATCH"] = "Kullanıcı segment dışında",
+        ["OUTSIDE_ROLLOUT"] = "Kullanıcının kovası yüzdenin dışında",
+        ["FLAG_NOT_FOUND"] = "Flag tanımlı değil",
+        ["PLATFORM_UNREACHABLE"] = "Yanıt yok, varsayılan kapalı"
+    };
+}
+
+@if (!Model.PlatformReachable)
+{
+    <div class="alert" role="status" data-live="alert">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3M12 9v4M12 17h.01" /></svg>
+        Platforma ulaşılamadı, varsayılanlar kullanılıyor
+    </div>
+}
+
+@if (On("kampanya_banner"))
+{
+    <div class="campaign" data-live="campaign">
+        <p><b>Yılbaşı kampanyası</b>Tüm ürünlerde %20 indirim</p>
+        <strong aria-hidden="true">%20</strong>
+    </div>
+}
+
+<h1>Ürünler</h1>
+<div class="products">
+    @foreach (var (name, price, image, tile) in new[]
+    {
+        ("Kulaklık", 1499, "kulaklik", "#f5c451"),
+        ("Klavye", 899, "klavye", "#9cc9e6"),
+        ("Mouse", 499, "mouse", "#f2a48f")
+    })
+    {
+        <article class="product card">
+            <img src="/img/@(image).svg" alt="" style="--tile:@tile" />
+            <div>
+                <h3>@name</h3>
+                <span class="price">@price.ToString("N0", tr) ₺</span>
+                @if (On("yeni_odeme_butonu"))
+                {
+                    <button class="btn btn-buy" data-live="buy">Hemen al</button>
+                }
+                else
+                {
+                    <button class="btn" data-live="cart">Sepete ekle</button>
+                }
+            </div>
+        </article>
+    }
+</div>
+
+@if (On("oneri_bolumu"))
+{
+    <section data-live="picks">
+        <h2>Size özel ürünler</h2>
+        <div class="picks">
+            <div class="pick card"><img src="/img/koltuk.svg" alt="" style="--tile:#b9d8c5" />Oyuncu koltuğu</div>
+            <div class="pick card"><img src="/img/monitor.svg" alt="" style="--tile:#d9cdea" />4K monitör</div>
+        </div>
+    </section>
+}
+
+<section>
+    <h2>Flag değerlendirme sonuçları (@Model.User.Name)</h2>
+    <div class="card">
+        <table class="results">
+            <thead><tr><th>Flag</th><th>Sonuç</th><th>Neden</th></tr></thead>
+            <tbody>
+                @foreach (var r in Model.Results.Values)
+                {
+                    <tr>
+                        <td><code>@r.FlagKey</code></td>
+                        <td><span class="result @(r.Enabled ? "on" : "")" data-live="@r.FlagKey @r.Enabled">@(r.Enabled ? "Açık" : "Kapalı")</span></td>
+                        <td><code>@r.Reason</code><span class="why">@reasons.GetValueOrDefault(r.Reason)</span></td>
+                    </tr>
+                }
+            </tbody>
+        </table>
+    </div>
+</section>

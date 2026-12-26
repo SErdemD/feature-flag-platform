@@ -1,29 +1,61 @@
 @model List<Flag>
 @{ ViewData["Title"] = "Flag'ler"; }
 
-<h2>Flag'ler</h2>
-<p><a class="btn" asp-action="Create">+ Yeni Flag</a></p>
+<div class="page-head">
+    <div>
+        <h1>Flag'ler</h1>
+        <p class="muted" id="summary">@Model.Count flag, @Model.Count(f => f.Enabled) tanesi açık</p>
+    </div>
+    <a class="btn btn-primary" asp-action="Create">
+        <svg class="icon" aria-hidden="true"><use href="/icons.svg#plus" /></svg> Yeni flag
+    </a>
+</div>
 
-<table>
-    <tr><th>Anahtar</th><th>Açıklama</th><th>Durum</th><th>Yüzde</th><th>Segment</th><th></th></tr>
-    @foreach (var f in Model)
-    {
-        <tr>
-            <td><code>@f.Key</code></td>
-            <td>@f.Description</td>
-            <td>
-                <form class="inline" asp-action="Toggle" asp-route-id="@f.Id" method="post">
-                    <button class="@(f.Enabled ? "on" : "off")">@(f.Enabled ? "AÇIK" : "KAPALI")</button>
+@if (Model.Count == 0)
+{
+    <div class="card empty">
+        <h2>Henüz flag yok</h2>
+        <p class="muted">Bir özelliği seçtiğin kullanıcılara açmak için ilk flag'ini oluştur.</p>
+        <a class="btn" asp-action="Create">Yeni flag</a>
+    </div>
+}
+else
+{
+    <ul class="flags card">
+        @foreach (var f in Model)
+        {
+            <li class="flag @(f.Enabled ? "is-on" : "")" id="flag-@f.Id">
+                <form class="state" asp-action="Toggle" asp-route-id="@f.Id" method="post">
+                    <button class="switch" role="switch" aria-checked="@(f.Enabled ? "true" : "false")" aria-label="@f.Key"></button>
+                    <span>@(f.Enabled ? "Açık" : "Kapalı")</span>
                 </form>
-            </td>
-            <td>%@f.RolloutPercent</td>
-            <td>@(string.IsNullOrEmpty(f.SegmentAttribute) ? "-" : $"{f.SegmentAttribute} = {f.SegmentValue}")</td>
-            <td>
-                <a asp-action="Edit" asp-route-id="@f.Id">Düzenle</a>
-                <form class="inline" asp-action="Delete" asp-route-id="@f.Id" method="post">
-                    <button class="danger">Sil</button>
-                </form>
-            </td>
-        </tr>
-    }
-</table>
+                <div>
+                    <code>@f.Key</code>
+                    <div class="desc">@f.Description</div>
+                </div>
+                <div class="rollout">
+                    <div class="buckets" style="--p:@f.RolloutPercent"></div>
+                    <b>%@f.RolloutPercent</b>
+                </div>
+                @if (string.IsNullOrEmpty(f.SegmentAttribute))
+                {
+                    <span class="muted">Herkes</span>
+                }
+                else
+                {
+                    <span class="segment"><code>@f.SegmentAttribute = @f.SegmentValue</code></span>
+                }
+                <div class="actions">
+                    <a class="icon-btn" asp-action="Edit" asp-route-id="@f.Id" aria-label="@f.Key düzenle" title="Düzenle">
+                        <svg class="icon" aria-hidden="true"><use href="/icons.svg#pencil" /></svg>
+                    </a>
+                    <form asp-action="Delete" asp-route-id="@f.Id" method="post" data-confirm="@f.Key silinsin mi? Mağaza bu flag'i kapalı sayar.">
+                        <button class="icon-btn danger" aria-label="@f.Key sil" title="Sil">
+                            <svg class="icon" aria-hidden="true"><use href="/icons.svg#trash" /></svg>
+                        </button>
+                    </form>
+                </div>
+            </li>
+        }
+    </ul>
+}

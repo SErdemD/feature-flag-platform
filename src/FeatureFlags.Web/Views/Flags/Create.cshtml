@@ -1,7 +1,7 @@
 @model Flag
-@{ ViewData["Title"] = "Yeni Flag"; }
+@{ ViewData["Title"] = "Yeni flag"; }
 
-<h2>Yeni Flag</h2>
-<form asp-action="Create" method="post">
+<div class="page-head"><h1>Yeni flag</h1></div>
+<form class="editor" asp-action="Create" method="post">
     <partial name="_Form" model="Model" />
 </form>

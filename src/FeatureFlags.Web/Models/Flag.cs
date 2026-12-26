@@ -6,11 +6,11 @@ public class Flag
 {
     public int Id { get; set; }
 
-    [Required, StringLength(50)]
+    [Required(ErrorMessage = "Anahtar zorunlu"), StringLength(50, ErrorMessage = "En fazla 50 karakter")]
     [RegularExpression("^[a-z0-9_]+$", ErrorMessage = "Sadece küçük harf, rakam ve _ kullanılabilir")]
     public string Key { get; set; } = "";
 
-    [StringLength(200)]
+    [StringLength(200, ErrorMessage = "En fazla 200 karakter")]
     public string? Description { get; set; }
 
     public bool Enabled { get; set; }

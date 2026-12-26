@@ -1,3 +1,8 @@
 @{ ViewData["Title"] = "Hata"; }
-<h2>Beklenmeyen bir hata oluştu</h2>
-<p>Lütfen daha sonra tekrar deneyin.</p>
+<div class="page-head">
+    <div>
+        <h1>Beklenmeyen bir hata oluştu</h1>
+        <p class="muted">İşlem tamamlanamadı. Sayfayı yenileyip tekrar dene.</p>
+    </div>
+</div>
+<a class="btn" asp-controller="Flags" asp-action="Index">Flag'lere dön</a>

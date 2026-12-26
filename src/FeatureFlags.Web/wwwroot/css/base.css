@@ -1,0 +1,74 @@
+/* İki uygulamanın ortak temeli. Panel ve mağazadaki kopyaları aynıdır. */
+@font-face { font-family: Archivo; font-weight: 100 900; font-display: swap; src: url(../fonts/archivo-latin.woff2) format("woff2"); }
+@font-face { font-family: Archivo; font-weight: 100 900; font-display: swap; src: url(../fonts/archivo-latin-ext.woff2) format("woff2");
+    unicode-range: U+0100-02BA, U+1E00-1E9F, U+20A0-20C0; }
+@font-face { font-family: "JetBrains Mono"; font-weight: 100 800; font-display: swap; src: url(../fonts/jetbrains-mono-latin.woff2) format("woff2"); }
+
+:root {
+    color-scheme: light;
+    --bg: #f6f7f7;
+    --card: #fff;
+    --raised: #edefee;
+    --line: rgb(22 29 26 / .12);
+    --mark: #aeb6b2;            /* boş kova */
+    --ink: #161d1a;
+    --ink-2: #48524e;
+    --ink-3: #626c68;
+    --on: #0b7a4b;              /* yalnızca "açık" demek */
+    --on-soft: #e0f1e8;
+    --danger: #b3261e;
+    --warn: #fff1cf;
+    --warn-line: #dfb95f;
+    --warn-ink: #5b4100;
+    --ease: cubic-bezier(.22, 1, .36, 1);
+}
+.dark {
+    color-scheme: dark;
+    --bg: #131615;
+    --card: #1b1f1d;
+    --raised: #272c2a;
+    --line: rgb(236 240 238 / .13);
+    --mark: #59625e;
+    --ink: #ecf0ee;
+    --ink-2: #b1bab6;
+    --ink-3: #8f9995;
+    --on: #48c98c;
+    --on-soft: #163627;
+    --danger: #f2867e;
+    --warn: #35290c;
+    --warn-line: #6f5616;
+    --warn-ink: #f6d98e;
+}
+
+*, ::before, ::after { box-sizing: border-box; }
+body {
+    margin: 0; background: var(--bg); color: var(--ink);
+    font: 400 16px/24px Archivo, system-ui, sans-serif;
+    font-variant-numeric: tabular-nums;
+}
+h1, h2, h3, p { margin: 0; }
+h1 { font-size: 32px; line-height: 40px; font-weight: 600; letter-spacing: -.01em; }
+h2 { font-size: 20px; line-height: 28px; font-weight: 600; }
+a { color: inherit; text-underline-offset: 4px; }
+code { font: 500 15px/24px "JetBrains Mono", ui-monospace, monospace; }
+::selection { background: var(--on); color: var(--card); }
+:focus-visible { outline: 3px solid var(--on); outline-offset: 2px; }
+.icon { width: 18px; height: 18px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.75; stroke-linecap: round; stroke-linejoin: round; }
+.wrap { max-width: 1240px; margin: 0 auto; padding: 0 24px; }
+.card { background: var(--card); border: 1px solid var(--line); border-radius: 12px; }
+.muted { color: var(--ink-2); }
+
+.btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    min-height: 40px; padding: 0 16px; border: 1px solid var(--line); border-radius: 8px;
+    background: var(--card); color: var(--ink); font: inherit; font-weight: 500; text-decoration: none; cursor: pointer;
+    transition: background-color .15s var(--ease), color .15s var(--ease), transform .12s var(--ease);
+}
+.btn:hover { background: var(--raised); }
+.btn:active { transform: scale(.98); }
+.btn-primary { background: var(--ink); border-color: var(--ink); color: var(--bg); }
+.btn-primary:hover { background: var(--ink-2); }
+
+@media (prefers-reduced-motion: reduce) {
+    *, ::before, ::after { transition: none !important; }
+}
