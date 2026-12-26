@@ -14,13 +14,10 @@ public class StoreController(PlatformClient platform) : Controller
         new("u3", "John", "US", "free")
     ];
 
-    private static readonly string[] FlagKeys =
-        ["kampanya_banner", "dark_mode", "oneri_bolumu", "yeni_odeme_butonu"];
-
     public async Task<IActionResult> Index(string userId = "u1", string? kod = null)
     {
         var user = Users.FirstOrDefault(u => u.Id == userId) ?? Users[0];
-        var (results, reachable) = await platform.EvaluateAsync(FlagKeys, user);
+        var (results, reachable) = await platform.EvaluateAllAsync(user);
         return View(new StorePage(user, results.ToDictionary(r => r.FlagKey), reachable, kod));
     }
 }

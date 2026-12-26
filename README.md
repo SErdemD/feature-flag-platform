@@ -14,7 +14,7 @@ tarayıcı ──▶ store (8081) ──HTTP──▶ platform (8080) ──▶ 
 |---|---|---|
 | `db` | `postgres:16-alpine` | Flag'ler ve audit log |
 | `platform` | `src/FeatureFlags.Web` | Yönetim paneli, audit log, REST API |
-| `store` | `src/FeatureFlags.Store` | Flag'leri `/api/evaluate` ile soran demo mağaza |
+| `store` | `src/FeatureFlags.Store` | Flag listesini `/api/flags`, sonuçları `/api/evaluate` ile alan demo mağaza |
 
 - Servisler `db → platform → store` sırasıyla, öncekinin healthcheck'i geçince başlar.
 - Mağaza sayfası 2 saniyede bir kendini kontrol eder, flag değişikliği yenilemeden görünür.
@@ -72,6 +72,14 @@ Docker gerekmez, entegrasyon testleri geçici bir SQLite dosyası kullanır. Git
 5. Bunların hiçbiri değilse sonuç `true` olur (`MATCH`).
 
 Platforma ulaşılamazsa mağaza bu kurallara hiç bakmadan `false` kabul eder (`PLATFORM_UNREACHABLE`).
+
+## Yeni flag ekleme
+
+Panelde oluşturulan flag, mağazanın sonuç tablosunda kendiliğinden görünür. Sayfada bir özelliği açıp kapatması için view'a bir koşul yazılır:
+
+```html
+@if (Model.On("ucretsiz_kargo")) { <p>Kargo bedava</p> }
+```
 
 ## Demo kullanıcılar
 

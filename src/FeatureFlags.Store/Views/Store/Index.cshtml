@@ -1,7 +1,6 @@
 @model StorePage
 @{
     var tr = CultureInfo.GetCultureInfo("tr-TR");
-    bool On(string key) => Model.Results[key].Enabled;
     var reasons = new Dictionary<string, string>
     {
         ["MATCH"] = "Kurallara uydu",
@@ -21,7 +20,7 @@
     </div>
 }
 
-@if (On("kampanya_banner"))
+@if (Model.On("kampanya_banner"))
 {
     <div class="campaign" data-live="campaign">
         <p><b>Yılbaşı kampanyası</b><code>@StorePage.CampaignCode</code> koduyla tüm ürünlerde %20 indirim</p>
@@ -71,7 +70,7 @@
                         @:@price.ToString("N0", tr) ₺
                     }
                 </span>
-                @if (On("yeni_odeme_butonu"))
+                @if (Model.On("yeni_odeme_butonu"))
                 {
                     <button class="btn btn-buy" data-live="buy">Hemen al</button>
                 }
@@ -84,7 +83,7 @@
     }
 </div>
 
-@if (On("oneri_bolumu"))
+@if (Model.On("oneri_bolumu"))
 {
     <section data-live="picks">
         <h2>Size özel ürünler</h2>
@@ -108,6 +107,10 @@
                         <td><span class="result @(r.Enabled ? "on" : "")" data-live="@r.FlagKey @r.Enabled">@(r.Enabled ? "Açık" : "Kapalı")</span></td>
                         <td><code>@r.Reason</code><span class="why">@reasons.GetValueOrDefault(r.Reason)</span></td>
                     </tr>
+                }
+                @if (Model.Results.Count == 0)
+                {
+                    <tr><td colspan="3">Gösterilecek flag yok</td></tr>
                 }
             </tbody>
         </table>

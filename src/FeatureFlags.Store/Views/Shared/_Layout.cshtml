@@ -1,6 +1,6 @@
 @model StorePage
 <!DOCTYPE html>
-<html lang="tr" class="@(Model.Results["dark_mode"].Enabled ? "can-dark" : "")">
+<html lang="tr" class="@(Model.On("dark_mode") ? "can-dark" : "")">
 <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
