@@ -26,7 +26,8 @@ document.querySelectorAll(".flag .state").forEach(form => form.addEventListener(
     const isOn = on === "true", x = isOn ? ["0px", "20px"] : ["20px", "0px"];
     gsap.fromTo(button, { "--x": x[0] }, { "--x": x[1], duration: .25, clearProps: "--x" });
     // Açılınca kovalar soldan dolar
-    if (isOn) gsap.from(row.querySelector(".buckets"), { "--p": 0, duration: .6 });
+    const buckets = row.querySelector(".buckets"), percent = fresh.querySelector(".buckets").style.getPropertyValue("--p");
+    if (isOn) gsap.fromTo(buckets, { "--p": 0 }, { "--p": +percent, duration: .6 });
 }));
 
 document.querySelectorAll("form[data-confirm]").forEach(form => form.addEventListener("submit", e => {

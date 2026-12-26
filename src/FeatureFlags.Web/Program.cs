@@ -1,4 +1,5 @@
 using FeatureFlags.Web.Data;
+using FeatureFlags.Web.Models;
 using FeatureFlags.Web.Services;
 using Microsoft.EntityFrameworkCore;
 
@@ -32,7 +33,8 @@ if (!app.Environment.IsDevelopment())
 
 app.UseStaticFiles();
 app.UseRouting();
-app.MapGet("/health", () => "ok");
+// Değerlendirmeyi de çalıştırır: veritabanını doğrular, mağazanın ilk isteği soğuk başlangıca takılmaz
+app.MapGet("/health", async (FlagService flags) => await flags.EvaluateAsync("health", new UserContext("health", null, null)));
 app.MapControllerRoute("default", "{controller=Flags}/{action=Index}/{id?}");
 
 app.Run();

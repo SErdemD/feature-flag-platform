@@ -1,4 +1,4 @@
-body, .card, .btn, .store-top { transition: background-color .3s var(--ease), color .3s var(--ease), border-color .3s var(--ease); }
+body, .card, .store-top { transition: background-color .3s var(--ease), border-color .3s var(--ease); }
 
 .store-top { background: var(--card); border-bottom: 1px solid var(--line); }
 .store-top .wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; min-height: 88px; }
